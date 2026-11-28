@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T08:10:26.282Z",
+  "generatedAt": "2026-11-28T20:23:59.646Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -60,16 +60,16 @@
     },
     {
       "year": 2026,
-      "total": 4285
+      "total": 4391
     }
   ],
   "lifetime": {
-    "total": 14332,
-    "activeDays": 1938,
+    "total": 14438,
+    "activeDays": 1939,
     "longestStreak": {
-      "length": 40,
+      "length": 41,
       "start": "2026-10-20",
-      "end": "2026-11-28"
+      "end": "2026-11-29"
     },
     "busiestDay": {
       "date": "2026-11-15",
@@ -77,15 +77,15 @@
     }
   },
   "recent": {
-    "since": "2026-05-31T00:00:00Z",
-    "total": 3429,
-    "activeDays": 124,
+    "since": "2026-06-07T00:00:00Z",
+    "total": 3489,
+    "activeDays": 122,
     "streak": {
-      "current": 40,
+      "current": 41,
       "longest": {
-        "length": 40,
+        "length": 41,
         "start": "2026-10-20",
-        "end": "2026-11-28"
+        "end": "2026-11-29"
       }
     },
     "busiestDay": {
@@ -94,32 +94,28 @@
     },
     "weeks": [
       {
-        "start": "2026-05-31",
-        "count": 11
-      },
-      {
         "start": "2026-06-07",
-        "count": 54
-      },
-      {
-        "start": "2026-06-14",
         "count": 64
       },
       {
+        "start": "2026-06-14",
+        "count": 65
+      },
+      {
         "start": "2026-06-21",
-        "count": 41
+        "count": 50
       },
       {
         "start": "2026-06-28",
-        "count": 54
+        "count": 55
       },
       {
         "start": "2026-07-05",
-        "count": 92
+        "count": 98
       },
       {
         "start": "2026-07-12",
-        "count": 50
+        "count": 51
       },
       {
         "start": "2026-07-19",
@@ -151,7 +147,7 @@
       },
       {
         "start": "2026-09-06",
-        "count": 52
+        "count": 53
       },
       {
         "start": "2026-09-13",
@@ -183,7 +179,7 @@
       },
       {
         "start": "2026-11-01",
-        "count": 284
+        "count": 288
       },
       {
         "start": "2026-11-08",
@@ -195,14 +191,26 @@
       },
       {
         "start": "2026-11-22",
-        "count": 341
+        "count": 363
+      },
+      {
+        "start": "2026-11-29",
+        "count": 16
       }
     ]
   },
   "public": {
-    "repos": 57,
+    "repos": 58,
     "stars": 176,
     "recent": [
+      {
+        "name": "swift-prompt-app-starter",
+        "description": "SwiftUI starter for iPhone apps where you type or speak a prompt and a model answers: chat, mic, streaming replies, rich cards, and any model (Apple on-device, OpenRouter, Claude).",
+        "url": "https://github.com/lnmunhoz/swift-prompt-app-starter",
+        "stars": 0,
+        "pushedAt": "2026-11-28T18:55:07Z",
+        "language": "Swift"
+      },
       {
         "name": "agent-instructions-map",
         "description": "See what Claude Code loads as instructions in every folder: CLAUDE.md, AGENTS.md, rules, imports, memory, skills, with token estimates.",
@@ -234,14 +242,6 @@
         "stars": 1,
         "pushedAt": "2026-11-15T04:25:09Z",
         "language": "Shell"
-      },
-      {
-        "name": "agent-ready-repo",
-        "description": "A project template that coding agents can find their way around: feature folders, specs, a changelog, a task list and checks that keep them current.",
-        "url": "https://github.com/lnmunhoz/agent-ready-repo",
-        "stars": 2,
-        "pushedAt": "2026-11-06T16:31:35Z",
-        "language": "JavaScript"
       }
     ],
     "mostStarred": [
@@ -266,13 +266,13 @@
     ]
   },
   "activity": {
-    "since": "2026-05-31T00:00:00Z",
-    "commits": 2890,
-    "repos": 36,
-    "privateRepos": 23,
+    "since": "2026-06-07T00:00:00Z",
+    "commits": 2948,
+    "repos": 38,
+    "privateRepos": 24,
     "hours": [
-      251,
-      107,
+      260,
+      114,
       29,
       3,
       1,
@@ -280,59 +280,59 @@
       31,
       48,
       86,
-      77,
-      113,
-      252,
-      247,
-      185,
-      197,
-      167,
+      78,
+      115,
+      253,
+      249,
+      186,
+      202,
+      170,
       171,
       134,
-      133,
-      129,
-      83,
-      124,
-      169,
-      152
+      136,
+      128,
+      86,
+      130,
+      179,
+      158
     ],
     "weekdays": [
-      590,
-      416,
-      428,
-      393,
-      322,
-      328,
-      413
+      594,
+      422,
+      430,
+      406,
+      330,
+      338,
+      428
     ],
     "languages": [
       {
         "name": "TypeScript",
-        "share": 0.515500337897359
+        "share": 0.5032956852838703
       },
       {
         "name": "Python",
-        "share": 0.2042995593546664
+        "share": 0.21558214404045298
       },
       {
         "name": "JavaScript",
-        "share": 0.0892565183666208
+        "share": 0.08812545217008277
       },
       {
         "name": "HTML",
-        "share": 0.0729187529945014
+        "share": 0.07192682741100777
       },
       {
         "name": "Shell",
-        "share": 0.05886564436817638
+        "share": 0.05839922661236575
       },
       {
         "name": "Swift",
-        "share": 0.0365921865082892
+        "share": 0.040551161996645824
       },
       {
         "name": "Other",
-        "share": 0.022567000510386757
+        "share": 0.022119502485574878
       }
     ]
   }
