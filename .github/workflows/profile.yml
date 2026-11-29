@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '23 */6 * * *' # every six hours
   workflow_dispatch:
+    inputs:
+      force_x_header:
+        description: Upload the X header now, even if it did not change
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['profile/**', '.github/workflows/profile.yml']
@@ -33,6 +38,20 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Draw cards
         run: node profile/render.mjs
+      - name: Turn the X header into a PNG
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin > /dev/null
+          npm run x-banner:png
+      - name: Update the X header
+        # A failed upload must not stop the cards; it is tried again next run.
+        continue-on-error: true
+        run: node profile/x-banner.mjs
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_BANNER_FORCE: ${{ inputs.force_x_header && '1' || '' }}
       - name: Commit changes
         run: |
           git add data assets README.md

@@ -6,13 +6,24 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { THEMES } from './theme.mjs';
-import { SCENES, SCENE_CLASSES } from './bangkok.mjs';
+import { SCENES, SCENE_CLASSES, riverColors } from './bangkok.mjs';
 
 // What the header card says, and which Bangkok scenes it draws (see bangkok.mjs).
 const HERO = {
   tagline: 'building productivity & language learning tools',
   location: 'Bangkok, Thailand',
   scenes: ['temples', 'lanterns', 'river', 'tuktuk'],
+};
+
+// The X (Twitter) header: the same skyline at X's 1500×500. X already shows my
+// name under the header and puts my photo over its bottom-left corner, so the
+// banner has no name and keeps the skyline to the right of `left`.
+const BANNER = {
+  theme: 'dark',
+  width: 1500,
+  height: 500,
+  left: 400,
+  caption: ['› my past 6 months on GitHub,', '  one building per week'],
 };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,8 +69,10 @@ function rng(seed) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 }
 
-// ── Hero: the past six months as a skyline, one building per week ────────────────
-function hero(stats, t, opts = {}) {
+// ── Skyline: the past six months, one building per week ─────────────────────────
+// Drawn in the hero's 840-wide space. `bare` leaves out the card's rounded clip,
+// the sky and the stars, so the X banner can paint a wider sky behind it.
+function skyline(stats, t, opts = {}) {
   const scenes = opts.scenes ?? HERO.scenes;
   const hasRiver = scenes.includes('river');
   const ground = 276;
@@ -89,18 +102,15 @@ function hero(stats, t, opts = {}) {
   const sky = t.dark
     ? `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1124"/><stop offset="1" stop-color="${t.surface}"/></linearGradient>`
     : `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdeedd"/><stop offset="1" stop-color="${t.surface}"/></linearGradient>`;
-  parts.push(`<defs>${sky}<clipPath id="card"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="11"/></clipPath></defs>`);
-  parts.push(`<g clip-path="url(#card)"><rect width="${W}" height="${ground}" fill="url(#sky)"/>`);
+  if (opts.bare) {
+    parts.push('<g>');
+  } else {
+    parts.push(`<defs>${sky}<clipPath id="card"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="11"/></clipPath></defs>`);
+    parts.push(`<g clip-path="url(#card)"><rect width="${W}" height="${ground}" fill="url(#sky)"/>`);
+  }
 
   if (t.dark) {
-    const rand = rng(7);
-    for (let i = 0; i < 46; i += 1) {
-      const x = rand() * W;
-      const y = 10 + rand() * 150;
-      const r = rand() < 0.15 ? 1.3 : 0.8;
-      const twinkle = i % 5 === 0 ? ` class="tw" style="animation-delay:${r1(rand() * 4)}s"` : '';
-      parts.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#e6edf3" opacity="${r1(0.35 + rand() * 0.5)}"${twinkle}/>`);
-    }
+    if (!opts.bare) parts.push(stars(W, 10, 160));
     // Crescent moon: a disc with a smaller disc cut out of it
     parts.push(`<mask id="moon"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="609" cy="50" r="18" fill="#000"/></mask>`);
     parts.push(`<radialGradient id="glow"><stop offset="0.5" stop-color="#f3ead2" stop-opacity="0.12"/><stop offset="1" stop-color="#f3ead2" stop-opacity="0"/></radialGradient><circle cx="600" cy="56" r="44" fill="url(#glow)"/>`);
@@ -146,6 +156,33 @@ function hero(stats, t, opts = {}) {
   parts.push(layer('front'));
   parts.push('</g>');
 
+  const style = `@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes fl{0%,92%,100%{opacity:1}95%{opacity:.15}}@keyframes beacon{0%,100%{opacity:1}50%{opacity:.25}}@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(24px)}}
+.tw{animation:tw 4s ease-in-out infinite}.fl{animation:fl 7s steps(1) infinite}.beacon{animation:beacon 2.4s ease-in-out infinite}
+.drift{animation:drift 18s ease-in-out infinite}.slow{animation-duration:26s}
+${layer('style')}
+@media (prefers-reduced-motion:reduce){.tw,.fl,.beacon,.drift,${SCENE_CLASSES.map((c) => `.${c}`).join(',')}{animation:none}}`;
+  const peak = weeks.reduce((a, b) => (b.count > a.count ? b : a));
+  return { parts, style, sky, H, ground, riverDepth, x0, pitch, weeks, peak };
+}
+
+// Twinkling stars across a strip of night sky, the same every run.
+function stars(width, top, bottom, count = 46) {
+  const rand = rng(7);
+  const out = [];
+  for (let i = 0; i < count; i += 1) {
+    const x = rand() * width;
+    const y = top + rand() * (bottom - top);
+    const r = rand() < 0.15 ? 1.3 : 0.8;
+    const twinkle = i % 5 === 0 ? ` class="tw" style="animation-delay:${r1(rand() * 4)}s"` : '';
+    out.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#e6edf3" opacity="${r1(0.35 + rand() * 0.5)}"${twinkle}/>`);
+  }
+  return out.join('\n');
+}
+
+// ── Hero: the skyline on a card, with my name on it ─────────────────────────────
+function hero(stats, t, opts = {}) {
+  const { parts, style, H, ground, riverDepth, x0, pitch, weeks, peak } = skyline(stats, t, opts);
+
   // month labels where a new month starts
   let last = '';
   weeks.forEach((w, i) => {
@@ -163,12 +200,6 @@ function hero(stats, t, opts = {}) {
   parts.push(text(45, 104, HERO.location, { size: 13, weight: 500, fill: t.text2 }));
   parts.push(text(29, 128, '› my past 6 months on GitHub, one building per week', { size: 12, fill: t.muted, font: MONO }));
 
-  const style = `@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes fl{0%,92%,100%{opacity:1}95%{opacity:.15}}@keyframes beacon{0%,100%{opacity:1}50%{opacity:.25}}@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(24px)}}
-.tw{animation:tw 4s ease-in-out infinite}.fl{animation:fl 7s steps(1) infinite}.beacon{animation:beacon 2.4s ease-in-out infinite}
-.drift{animation:drift 18s ease-in-out infinite}.slow{animation-duration:26s}
-${layer('style')}
-@media (prefers-reduced-motion:reduce){.tw,.fl,.beacon,.drift,${SCENE_CLASSES.map((c) => `.${c}`).join(',')}{animation:none}}`;
-  const peak = weeks.reduce((a, b) => (b.count > a.count ? b : a));
   return svg({
     height: H,
     t,
@@ -177,6 +208,38 @@ ${layer('style')}
     desc: `A ${HERO.location} skyline where each building is one week of GitHub contributions over the past six months. ${fmt(stats.recent.total)} contributions in total; the busiest week, starting ${peak.start}, had ${fmt(peak.count)}.`,
     body: parts.join('\n'),
   });
+}
+
+// ── X banner: the skyline, scaled up beside my profile photo ────────────────────
+function banner(stats, t) {
+  const { width: BW, height: BH, left } = BANNER;
+  const sk = skyline(stats, t, { bare: true });
+  const s = (BW - left) / W;
+  // The river's bottom edge lands on the banner's bottom edge.
+  const ty = BH - (sk.ground + sk.riverDepth) * s;
+  const groundY = ty + sk.ground * s;
+  const { water, line } = riverColors(t);
+  const parts = [];
+  parts.push(`<defs>${sk.sky.replace('id="sky"', 'id="bsky"')}</defs>`);
+  parts.push(`<rect width="${BW}" height="${r1(groundY)}" fill="url(#bsky)"/>`);
+  if (t.dark) parts.push(stars(BW, 16, groundY - 150, 90));
+  // The river runs on under the photo, where the skyline does not reach.
+  parts.push(`<rect x="0" y="${r1(groundY)}" width="${BW}" height="${r1(BH - groundY)}" fill="${water}"/>`);
+  [7, 14, 21].forEach((dy, i) => {
+    parts.push(`<line x1="0" y1="${r1(groundY + dy * s)}" x2="${left}" y2="${r1(groundY + dy * s)}" stroke="${line}" stroke-width="${r1(s)}" stroke-dasharray="${r1((14 + i * 6) * s)} ${r1((22 + i * 5) * s)}"/>`);
+  });
+  parts.push(`<rect x="0" y="${r1(groundY)}" width="${left}" height="${r1(s)}" fill="${t.axis}"/>`);
+  parts.push(`<g transform="translate(${left} ${r1(ty)}) scale(${Math.round(s * 1e4) / 1e4})">\n${sk.parts.join('\n')}\n</g>`);
+  BANNER.caption.forEach((line, i) => {
+    parts.push(text(56, 104 + i * 40, line, { size: 26, fill: t.text2, font: MONO, extra: ' xml:space="preserve"' }));
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${BW}" height="${BH}" viewBox="0 0 ${BW} ${BH}" role="img" aria-labelledby="t d">
+<title id="t">${esc(`${stats.name}: my past six months on GitHub`)}</title>
+<desc id="d">${esc(`A ${HERO.location} skyline where each building is one week of GitHub contributions. ${fmt(stats.recent.total)} contributions in total; the busiest week, starting ${sk.peak.start}, had ${fmt(sk.peak.count)}.`)}</desc>
+<style>text{font-variant-numeric:tabular-nums}${sk.style}</style>
+${parts.join('\n')}
+</svg>
+`;
 }
 
 // ── Stat tiles ──────────────────────────────────────────────────────────────
@@ -262,6 +325,9 @@ async function main() {
       written.push(`${name}-${mode}`);
     }
   }
+  // One banner, in one theme: x-banner.mjs turns it into the PNG X wants.
+  await writeFile(join(ROOT, 'assets', 'x-banner.svg'), banner(stats, THEMES[BANNER.theme]));
+  written.push('x-banner');
 
   const readmePath = join(ROOT, 'README.md');
   let readme = await readFile(readmePath, 'utf8').catch(() => '');
@@ -272,7 +338,7 @@ async function main() {
   console.log(`Rendered ${written.length} cards: ${written.join(', ')}`);
 }
 
-export { picture, hero };
+export { picture, hero, banner };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch((err) => {

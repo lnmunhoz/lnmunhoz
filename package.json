@@ -8,6 +8,8 @@
     "collect": "node profile/collect.mjs",
     "render": "node profile/render.mjs",
     "build": "node profile/collect.mjs && node profile/render.mjs",
+    "x-banner:png": "rsvg-convert -w 1500 -h 500 assets/x-banner.svg -o assets/x-banner.png",
+    "x-banner": "node profile/x-banner.mjs",
     "test": "node --test test/*.test.mjs"
   }
 }

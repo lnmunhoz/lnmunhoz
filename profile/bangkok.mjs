@@ -146,9 +146,13 @@ ${beam}
 }
 
 // ── The Chao Phraya under the street, with a long-tail boat ─────────────────
+// The water and wave colours, shared with the X banner so its river matches.
+export function riverColors(t) {
+  return t.dark ? { water: '#0d1a2e', line: '#3a5a85' } : { water: '#d9e8f4', line: '#a9c6e0' };
+}
+
 export function river({ t, ground, W, river: depth, buildings }) {
-  const water = t.dark ? '#0d1a2e' : '#d9e8f4';
-  const line = t.dark ? '#3a5a85' : '#a9c6e0';
+  const { water, line } = riverColors(t);
   const reflections = buildings
     .filter((b) => b.h > 4)
     .map((b) => {
