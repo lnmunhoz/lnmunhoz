@@ -62,6 +62,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh profile cards'
+          # A run that started earlier may have pushed first; this run's files win.
+          git pull --rebase -X theirs
           git push
       - name: Rebuild lnmunhoz.dev
         # The site's skyline reads data/stats.json at build time (lnmunhoz-site,
