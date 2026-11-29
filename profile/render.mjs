@@ -15,15 +15,14 @@ const HERO = {
   scenes: ['temples', 'lanterns', 'river', 'tuktuk'],
 };
 
-// The X (Twitter) header: the same skyline at X's 1500×500. X already shows my
-// name under the header and puts my photo over its bottom-left corner, so the
-// banner has no name and keeps the skyline to the right of `left`.
+// The X (Twitter) header: the same skyline at X's 1500×500, with no text (X
+// shows my name under it). `scale` zooms the hero's 840-wide scene; it sits on
+// the right edge, so the oldest weeks go under my photo in the bottom-left.
 const BANNER = {
   theme: 'dark',
   width: 1500,
   height: 500,
-  left: 400,
-  caption: ['› my past 6 months on GitHub,', '  one building per week'],
+  scale: 1.75,
 };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -212,10 +211,10 @@ function hero(stats, t, opts = {}) {
 
 // ── X banner: the skyline, scaled up beside my profile photo ────────────────────
 function banner(stats, t) {
-  const { width: BW, height: BH, left } = BANNER;
+  const { width: BW, height: BH, scale: s } = BANNER;
   const sk = skyline(stats, t, { bare: true });
-  const s = (BW - left) / W;
-  // The river's bottom edge lands on the banner's bottom edge.
+  // Right edge on the banner's right edge, river bottom on its bottom edge.
+  const tx = BW - W * s;
   const ty = BH - (sk.ground + sk.riverDepth) * s;
   const groundY = ty + sk.ground * s;
   const { water, line } = riverColors(t);
@@ -223,16 +222,15 @@ function banner(stats, t) {
   parts.push(`<defs>${sk.sky.replace('id="sky"', 'id="bsky"')}</defs>`);
   parts.push(`<rect width="${BW}" height="${r1(groundY)}" fill="url(#bsky)"/>`);
   if (t.dark) parts.push(stars(BW, 16, groundY - 150, 90));
-  // The river runs on under the photo, where the skyline does not reach.
   parts.push(`<rect x="0" y="${r1(groundY)}" width="${BW}" height="${r1(BH - groundY)}" fill="${water}"/>`);
-  [7, 14, 21].forEach((dy, i) => {
-    parts.push(`<line x1="0" y1="${r1(groundY + dy * s)}" x2="${left}" y2="${r1(groundY + dy * s)}" stroke="${line}" stroke-width="${r1(s)}" stroke-dasharray="${r1((14 + i * 6) * s)} ${r1((22 + i * 5) * s)}"/>`);
-  });
-  parts.push(`<rect x="0" y="${r1(groundY)}" width="${left}" height="${r1(s)}" fill="${t.axis}"/>`);
-  parts.push(`<g transform="translate(${left} ${r1(ty)}) scale(${Math.round(s * 1e4) / 1e4})">\n${sk.parts.join('\n')}\n</g>`);
-  BANNER.caption.forEach((line, i) => {
-    parts.push(text(56, 104 + i * 40, line, { size: 26, fill: t.text2, font: MONO, extra: ' xml:space="preserve"' }));
-  });
+  // If the scene does not reach the left edge, the river runs on to it.
+  if (tx > 0) {
+    [7, 14, 21].forEach((dy, i) => {
+      parts.push(`<line x1="0" y1="${r1(groundY + dy * s)}" x2="${r1(tx)}" y2="${r1(groundY + dy * s)}" stroke="${line}" stroke-width="${r1(s)}" stroke-dasharray="${r1((14 + i * 6) * s)} ${r1((22 + i * 5) * s)}"/>`);
+    });
+    parts.push(`<rect x="0" y="${r1(groundY)}" width="${r1(tx)}" height="${r1(s)}" fill="${t.axis}"/>`);
+  }
+  parts.push(`<g transform="translate(${r1(tx)} ${r1(ty)}) scale(${s})">\n${sk.parts.join('\n')}\n</g>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${BW}" height="${BH}" viewBox="0 0 ${BW} ${BH}" role="img" aria-labelledby="t d">
 <title id="t">${esc(`${stats.name}: my past six months on GitHub`)}</title>
 <desc id="d">${esc(`A ${HERO.location} skyline where each building is one week of GitHub contributions. ${fmt(stats.recent.total)} contributions in total; the busiest week, starting ${sk.peak.start}, had ${fmt(sk.peak.count)}.`)}</desc>
