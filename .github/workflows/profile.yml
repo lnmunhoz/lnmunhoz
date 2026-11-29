@@ -44,3 +44,16 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh profile cards'
           git push
+      - name: Rebuild lnmunhoz.dev
+        # The site's skyline reads data/stats.json at build time (lnmunhoz-site,
+        # scripts/sync-skyline.mjs), so rebuild it when the weeks change.
+        env:
+          SITE_DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$SITE_DEPLOY_HOOK" ]; then echo "No SITE_DEPLOY_HOOK secret."; exit 0; fi
+          weeks() { git show "$1:data/stats.json" 2>/dev/null | jq -c '.recent.weeks'; }
+          if [ "$(weeks HEAD)" = "$(weeks "$GITHUB_SHA")" ]; then
+            echo "Skyline weeks unchanged."
+            exit 0
+          fi
+          curl -fsS -X POST "$SITE_DEPLOY_HOOK" > /dev/null && echo "Site rebuild started."
