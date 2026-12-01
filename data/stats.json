@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:46:06.455Z",
+  "generatedAt": "2026-12-01T02:46:12.240Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -60,16 +60,16 @@
     },
     {
       "year": 2026,
-      "total": 4488
+      "total": 4525
     }
   ],
   "lifetime": {
-    "total": 14535,
-    "activeDays": 1940,
+    "total": 14572,
+    "activeDays": 1941,
     "longestStreak": {
-      "length": 42,
+      "length": 43,
       "start": "2026-10-20",
-      "end": "2026-11-30"
+      "end": "2026-12-01"
     },
     "busiestDay": {
       "date": "2026-11-15",
@@ -78,14 +78,14 @@
   },
   "recent": {
     "since": "2026-06-07T00:00:00Z",
-    "total": 3586,
-    "activeDays": 123,
+    "total": 3623,
+    "activeDays": 124,
     "streak": {
-      "current": 42,
+      "current": 43,
       "longest": {
-        "length": 42,
+        "length": 43,
         "start": "2026-10-20",
-        "end": "2026-11-30"
+        "end": "2026-12-01"
       }
     },
     "busiestDay": {
@@ -195,7 +195,7 @@
       },
       {
         "start": "2026-11-29",
-        "count": 113
+        "count": 150
       }
     ]
   },
@@ -203,6 +203,14 @@
     "repos": 58,
     "stars": 176,
     "recent": [
+      {
+        "name": "cello",
+        "description": "Local task board for one developer and their AI coding agents",
+        "url": "https://github.com/lnmunhoz/cello",
+        "stars": 1,
+        "pushedAt": "2026-11-30T13:39:59Z",
+        "language": "TypeScript"
+      },
       {
         "name": "swift-prompt-app-starter",
         "description": "SwiftUI starter for iPhone apps where you type or speak a prompt and a model answers: chat, mic, streaming replies, rich cards, and any model (Apple on-device, OpenRouter, Claude).",
@@ -226,14 +234,6 @@
         "stars": 0,
         "pushedAt": "2026-11-26T15:39:03Z",
         "language": "HTML"
-      },
-      {
-        "name": "cello",
-        "description": "Local task board for one developer and their AI coding agents",
-        "url": "https://github.com/lnmunhoz/cello",
-        "stars": 1,
-        "pushedAt": "2026-11-23T13:40:06Z",
-        "language": "TypeScript"
       },
       {
         "name": "npm-scripts-auto",
@@ -267,11 +267,11 @@
   },
   "activity": {
     "since": "2026-06-07T00:00:00Z",
-    "commits": 3037,
+    "commits": 3068,
     "repos": 38,
     "privateRepos": 24,
     "hours": [
-      270,
+      275,
       114,
       29,
       3,
@@ -285,20 +285,20 @@
       259,
       259,
       196,
-      212,
+      213,
       175,
-      175,
-      143,
-      141,
+      181,
+      145,
+      145,
       138,
       86,
       130,
       180,
-      163
+      176
     ],
     "weekdays": [
-      620,
-      422,
+      646,
+      427,
       430,
       406,
       330,
@@ -308,31 +308,31 @@
     "languages": [
       {
         "name": "TypeScript",
-        "share": 0.5024494154455134
+        "share": 0.502894637377226
       },
       {
         "name": "Python",
-        "share": 0.21947266081588798
+        "share": 0.2196635260785255
       },
       {
         "name": "JavaScript",
-        "share": 0.08794955624492204
+        "share": 0.08783305772747461
       },
       {
         "name": "HTML",
-        "share": 0.07070515193583952
+        "share": 0.07140838032790688
       },
       {
         "name": "Shell",
-        "share": 0.05792407449145179
+        "share": 0.0564099819103967
       },
       {
         "name": "Swift",
-        "share": 0.03946016101025435
+        "share": 0.0391230682843866
       },
       {
         "name": "Other",
-        "share": 0.022038980056130995
+        "share": 0.022667348294083817
       }
     ]
   }
