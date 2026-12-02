@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:46:12.240Z",
+  "generatedAt": "2026-12-02T03:11:39.848Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -60,16 +60,16 @@
     },
     {
       "year": 2026,
-      "total": 4525
+      "total": 4628
     }
   ],
   "lifetime": {
-    "total": 14572,
-    "activeDays": 1941,
+    "total": 14675,
+    "activeDays": 1942,
     "longestStreak": {
-      "length": 43,
+      "length": 44,
       "start": "2026-10-20",
-      "end": "2026-12-01"
+      "end": "2026-12-02"
     },
     "busiestDay": {
       "date": "2026-11-15",
@@ -78,14 +78,14 @@
   },
   "recent": {
     "since": "2026-06-07T00:00:00Z",
-    "total": 3623,
-    "activeDays": 124,
+    "total": 3726,
+    "activeDays": 125,
     "streak": {
-      "current": 43,
+      "current": 44,
       "longest": {
-        "length": 43,
+        "length": 44,
         "start": "2026-10-20",
-        "end": "2026-12-01"
+        "end": "2026-12-02"
       }
     },
     "busiestDay": {
@@ -187,7 +187,7 @@
       },
       {
         "start": "2026-11-15",
-        "count": 1099
+        "count": 1129
       },
       {
         "start": "2026-11-22",
@@ -195,7 +195,7 @@
       },
       {
         "start": "2026-11-29",
-        "count": 150
+        "count": 223
       }
     ]
   },
@@ -208,7 +208,7 @@
         "description": "Local task board for one developer and their AI coding agents",
         "url": "https://github.com/lnmunhoz/cello",
         "stars": 1,
-        "pushedAt": "2026-11-30T13:39:59Z",
+        "pushedAt": "2026-12-01T12:51:24Z",
         "language": "TypeScript"
       },
       {
@@ -267,72 +267,72 @@
   },
   "activity": {
     "since": "2026-06-07T00:00:00Z",
-    "commits": 3068,
+    "commits": 3168,
     "repos": 38,
     "privateRepos": 24,
     "hours": [
       275,
-      114,
-      29,
-      3,
+      118,
+      32,
+      5,
       1,
       1,
       32,
       49,
       87,
       78,
-      116,
-      259,
-      259,
-      196,
-      213,
-      175,
-      181,
-      145,
-      145,
-      138,
-      86,
+      119,
+      262,
+      266,
+      202,
+      222,
+      199,
+      199,
+      153,
+      146,
+      148,
+      87,
       130,
       180,
-      176
+      177
     ],
     "weekdays": [
-      646,
-      427,
-      430,
+      663,
+      478,
+      432,
       406,
-      330,
+      360,
       338,
       491
     ],
     "languages": [
       {
         "name": "TypeScript",
-        "share": 0.502894637377226
+        "share": 0.506797574719308
       },
       {
         "name": "Python",
-        "share": 0.2196635260785255
+        "share": 0.21437409725902573
       },
       {
         "name": "JavaScript",
-        "share": 0.08783305772747461
+        "share": 0.08779905359094364
       },
       {
         "name": "HTML",
-        "share": 0.07140838032790688
+        "share": 0.06982902474400787
       },
       {
         "name": "Shell",
-        "share": 0.0564099819103967
+        "share": 0.06134440267563573
       },
       {
         "name": "Swift",
-        "share": 0.0391230682843866
+        "share": 0.03788577959734086
       },
       {
         "name": "Other",
-        "share": 0.022667348294083817
+        "share": 0.021970067413738307
       }
     ]
   }
