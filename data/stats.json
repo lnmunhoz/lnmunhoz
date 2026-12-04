@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:05:47.332Z",
+  "generatedAt": "2026-12-04T21:02:46.647Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -60,16 +60,16 @@
     },
     {
       "year": 2026,
-      "total": 4880
+      "total": 5489
     }
   ],
   "lifetime": {
-    "total": 14927,
-    "activeDays": 1943,
+    "total": 15536,
+    "activeDays": 1945,
     "longestStreak": {
-      "length": 45,
+      "length": 47,
       "start": "2026-10-20",
-      "end": "2026-12-03"
+      "end": "2026-12-05"
     },
     "busiestDay": {
       "date": "2026-11-15",
@@ -78,14 +78,14 @@
   },
   "recent": {
     "since": "2026-06-07T00:00:00Z",
-    "total": 3978,
-    "activeDays": 126,
+    "total": 4587,
+    "activeDays": 128,
     "streak": {
-      "current": 45,
+      "current": 47,
       "longest": {
-        "length": 45,
+        "length": 47,
         "start": "2026-10-20",
-        "end": "2026-12-03"
+        "end": "2026-12-05"
       }
     },
     "busiestDay": {
@@ -171,31 +171,31 @@
       },
       {
         "start": "2026-10-18",
-        "count": 66
+        "count": 73
       },
       {
         "start": "2026-10-25",
-        "count": 143
+        "count": 153
       },
       {
         "start": "2026-11-01",
-        "count": 288
+        "count": 369
       },
       {
         "start": "2026-11-08",
-        "count": 753
+        "count": 973
       },
       {
         "start": "2026-11-15",
-        "count": 1129
+        "count": 1164
       },
       {
         "start": "2026-11-22",
-        "count": 363
+        "count": 491
       },
       {
         "start": "2026-11-29",
-        "count": 475
+        "count": 603
       }
     ]
   },
@@ -208,7 +208,7 @@
         "description": "Local task board for one developer and their AI coding agents",
         "url": "https://github.com/lnmunhoz/cello",
         "stars": 1,
-        "pushedAt": "2026-12-03T08:37:29Z",
+        "pushedAt": "2026-12-04T09:14:46Z",
         "language": "TypeScript"
       },
       {
@@ -267,72 +267,72 @@
   },
   "activity": {
     "since": "2026-06-07T00:00:00Z",
-    "commits": 3414,
+    "commits": 4021,
     "repos": 38,
     "privateRepos": 24,
     "hours": [
-      288,
-      122,
-      53,
-      16,
+      334,
+      156,
+      59,
+      20,
       4,
       1,
-      32,
+      36,
       49,
+      94,
       89,
-      79,
-      124,
-      272,
-      277,
-      207,
-      256,
+      143,
+      299,
+      329,
+      240,
+      286,
+      242,
+      279,
       212,
-      219,
-      178,
-      162,
-      163,
-      96,
-      135,
-      187,
-      193
+      206,
+      192,
+      129,
+      149,
+      222,
+      251
     ],
     "weekdays": [
-      663,
-      489,
-      651,
-      422,
-      360,
-      338,
-      491
+      749,
+      588,
+      790,
+      473,
+      481,
+      413,
+      527
     ],
     "languages": [
       {
         "name": "TypeScript",
-        "share": 0.535294213828932
+        "share": 0.6052245144583828
       },
       {
         "name": "Python",
-        "share": 0.19978579389862225
+        "share": 0.16604869120161403
       },
       {
         "name": "JavaScript",
-        "share": 0.08087963163108607
+        "share": 0.06946698080654845
       },
       {
         "name": "HTML",
-        "share": 0.06504372919402272
+        "share": 0.055386901804415904
       },
       {
         "name": "Shell",
-        "share": 0.059503287399269314
+        "share": 0.052235052500281265
       },
       {
         "name": "Swift",
-        "share": 0.034982108731988995
+        "share": 0.02979438156005715
       },
       {
         "name": "Other",
-        "share": 0.024511235316078784
+        "share": 0.021843477668700217
       }
     ]
   }
