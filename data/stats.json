@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:45:04.509Z",
+  "generatedAt": "2026-12-13T21:59:59.549Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -81,7 +81,7 @@
     "total": 4578,
     "activeDays": 123,
     "streak": {
-      "current": 54,
+      "current": 0,
       "longest": {
         "length": 54,
         "start": "2026-10-20",
