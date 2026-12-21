@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T21:48:46.400Z",
+  "generatedAt": "2026-12-21T15:53:00.394Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -208,7 +208,7 @@
         "description": "Local task board for one developer and their AI coding agents",
         "url": "https://github.com/lnmunhoz/cello",
         "stars": 1,
-        "pushedAt": "2026-12-14T13:39:04Z",
+        "pushedAt": "2026-12-21T13:38:26Z",
         "language": "TypeScript"
       },
       {
@@ -312,19 +312,19 @@
       },
       {
         "name": "Python",
-        "share": 0.16207330281450333
+        "share": 0.16207330281450336
       },
       {
         "name": "JavaScript",
-        "share": 0.08003059443575697
+        "share": 0.08003059443575695
       },
       {
         "name": "Shell",
-        "share": 0.057067346526491404
+        "share": 0.05706734652649141
       },
       {
         "name": "HTML",
-        "share": 0.04944389071848609
+        "share": 0.049443890718486094
       },
       {
         "name": "Swift",
@@ -332,7 +332,7 @@
       },
       {
         "name": "Other",
-        "share": 0.025832337847379264
+        "share": 0.02583233784737927
       }
     ]
   }
