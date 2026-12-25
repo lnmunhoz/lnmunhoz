@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:36:19.877Z",
+  "generatedAt": "2026-12-25T18:53:27.270Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -60,12 +60,12 @@
     },
     {
       "year": 2026,
-      "total": 5831
+      "total": 5853
     }
   ],
   "lifetime": {
-    "total": 15878,
-    "activeDays": 1964,
+    "total": 15900,
+    "activeDays": 1965,
     "longestStreak": {
       "length": 54,
       "start": "2026-10-20",
@@ -78,10 +78,10 @@
   },
   "recent": {
     "since": "2026-06-28T00:00:00Z",
-    "total": 4750,
-    "activeDays": 129,
+    "total": 4772,
+    "activeDays": 130,
     "streak": {
-      "current": 12,
+      "current": 13,
       "longest": {
         "length": 54,
         "start": "2026-10-20",
@@ -195,7 +195,7 @@
       },
       {
         "start": "2026-12-20",
-        "count": 113
+        "count": 135
       }
     ]
   },
@@ -267,11 +267,11 @@
   },
   "activity": {
     "since": "2026-06-28T00:00:00Z",
-    "commits": 4213,
+    "commits": 4235,
     "repos": 39,
     "privateRepos": 26,
     "hours": [
-      348,
+      349,
       172,
       62,
       22,
@@ -288,51 +288,51 @@
       286,
       250,
       289,
-      220,
-      221,
-      220,
+      222,
+      230,
+      226,
       133,
-      170,
-      259,
-      259
+      171,
+      261,
+      260
     ],
     "weekdays": [
       775,
       625,
       881,
       500,
-      498,
-      417,
+      519,
+      418,
       517
     ],
     "languages": [
       {
         "name": "TypeScript",
-        "share": 0.5815051722521069
+        "share": 0.5794585305074904
       },
       {
         "name": "Python",
-        "share": 0.1627764910325132
+        "share": 0.16226064671550924
       },
       {
         "name": "JavaScript",
-        "share": 0.08186140041330357
+        "share": 0.08237706290376191
       },
       {
         "name": "Shell",
-        "share": 0.05895628314437532
+        "share": 0.058784103863541555
       },
       {
         "name": "HTML",
-        "share": 0.05339222383588641
+        "share": 0.05336044929980441
       },
       {
         "name": "Swift",
-        "share": 0.03095330838715928
+        "share": 0.03323463086848349
       },
       {
         "name": "Other",
-        "share": 0.030555120934655195
+        "share": 0.0305245758414086
       }
     ]
   }
