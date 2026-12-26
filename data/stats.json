@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:20:27.460Z",
+  "generatedAt": "2026-12-26T13:33:28.922Z",
   "timeZone": "Asia/Bangkok",
   "login": "lnmunhoz",
   "name": "Lucas N. Munhoz",
@@ -308,31 +308,31 @@
     "languages": [
       {
         "name": "TypeScript",
-        "share": 0.5793796159544858
+        "share": 0.5794467224543192
       },
       {
         "name": "Python",
-        "share": 0.16247268133615378
+        "share": 0.16246831124524985
       },
       {
         "name": "JavaScript",
-        "share": 0.0823074532515156
+        "share": 0.0822627957405919
       },
       {
         "name": "Shell",
-        "share": 0.05891526272151377
+        "share": 0.05891084260647461
       },
       {
         "name": "HTML",
-        "share": 0.0532492972755769
+        "share": 0.0532446116815743
       },
       {
         "name": "Swift",
-        "share": 0.033164069019505825
+        "share": 0.03316406901950582
       },
       {
         "name": "Other",
-        "share": 0.030511620441248215
+        "share": 0.03050264725228409
       }
     ]
   }
