@@ -20,7 +20,7 @@ I'm building productivity and language learning tools from Bangkok. Most of them
 </picture>
 
 <!-- updated:start -->
-<sub>Last updated 1 Jan 2027</sub>
+<sub>Last updated 2 Jan 2027</sub>
 <!-- updated:end -->
 
 ### Lately in public
